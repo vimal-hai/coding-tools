@@ -363,7 +363,7 @@ Provide specific feedback with file paths and line numbers.
 EOF
 
 # Execute: stdout -> file, stderr -> capture session ID for future iterations
-codex exec -m gpt-5.2 --config model_reasoning_effort="high" --sandbox read-only \
+codex exec -m gpt-5.2-codex --config model_reasoning_effort="high" --sandbox read-only \
   < /tmp/code_review_v1_prompt.txt \
   > CODE_REVIEW_{FEATURE_ID}_v1_feedback.md \
   2> /tmp/codex_review_stderr.txt
@@ -481,8 +481,8 @@ Files modified: [list files]
 EOF
 
 # Resume session: stdout -> file (Codex remembers v1 context)
-cat /tmp/code_review_v2_prompt.txt | \
-  codex resume $CODEX_REVIEW_SESSION \
+codex resume $CODEX_REVIEW_SESSION \
+  < /tmp/code_review_v2_prompt.txt \
   > CODE_REVIEW_{FEATURE_ID}_v2_feedback.md
 ```
 
@@ -741,4 +741,3 @@ This creates a streamlined validation system where:
 - **Codex Code Reviewer**: Iterative code review (v1, v2, v3...) (reads from files, writes feedback to files)
 - **Main Claude (you)**: Orchestration, analysis, and decision-making
 - **Kanzi Tools**: Test execution and style compliance verification
-
